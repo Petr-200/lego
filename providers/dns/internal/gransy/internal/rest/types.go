@@ -1,6 +1,9 @@
 package rest
 
-import "fmt"
+import (
+	"encoding/json"
+	"fmt"
+)
 
 type APIError struct {
 	Message string `json:"error"`
@@ -39,6 +42,6 @@ type Record struct {
 
 // CreateRecordResponse the response of a record creation.
 type CreateRecordResponse struct {
-	Domain   string `json:"domain"`
-	RecordID string `json:"record_id"`
+	Domain   string      `json:"domain"`
+	RecordID json.Number `json:"record_id"`
 }
